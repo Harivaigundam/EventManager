@@ -1,0 +1,146 @@
+<section class="profile-page">
+  <div class="bg-glow"></div>
+
+  <header class="page-header">
+    <div>
+      <h1>My Profile</h1>
+      <p>Scan your QR to view your event journey</p>
+    </div>
+    <button
+      mat-mini-fab
+      class="scan-btn"
+      (click)="openScanner()"
+      [disabled]="loading"
+      aria-label="Scan my QR"
+      matTooltip="Scan my QR"
+    >
+      <mat-icon>qr_code_scanner</mat-icon>
+    </button>
+  </header>
+
+  <ng-container *ngIf="!user && !loading && !errorMessage">
+    <div class="hero-empty" @cardEnter>
+      <div class="hero-icon">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <h2>Discover Your Attendance</h2>
+      <p>
+        Scan your registered QR code to view personal details and the
+        list of events you have attended.
+      </p>
+      <button
+        type="button"
+        mat-raised-button
+        class="cta-btn"
+        (click)="openScanner()"
+      >
+        <mat-icon>photo_camera</mat-icon>
+        <span>Scan My QR</span>
+      </button>
+    </div>
+  </ng-container>
+
+  <div class="loading-state" *ngIf="loading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="42"
+      strokeWidth="4"
+    ></mat-progress-spinner>
+    <p>Loading profile for {{ scannedQrId }}...</p>
+  </div>
+
+  <div class="error-card" *ngIf="errorMessage && !loading" @cardEnter>
+    <mat-icon>error_outline</mat-icon>
+    <h3>Profile Not Found</h3>
+    <p>{{ errorMessage }}</p>
+    <button mat-stroked-button class="retry-btn" (click)="openScanner()">
+      <mat-icon>refresh</mat-icon>
+      <span>Try Again</span>
+    </button>
+  </div>
+
+  <ng-container *ngIf="user && !loading">
+    <article class="profile-card" @cardEnter>
+      <div class="card-accent"></div>
+
+      <div class="avatar-row">
+        <div class="avatar">{{ initials }}</div>
+        <div class="meta">
+          <h2>{{ user.name }}</h2>
+          <mat-chip-set>
+            <mat-chip class="qr-chip">
+              <mat-icon matChipAvatar>qr_code</mat-icon>
+              {{ user.qrId }}
+            </mat-chip>
+          </mat-chip-set>
+          <p class="muted" *ngIf="user.registeredAt">
+            <mat-icon>event_available</mat-icon>
+            Registered {{ user.registeredAt }}
+          </p>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-value">{{ events.length }}</span>
+          <span class="stat-label">Events</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">{{ user.events?.length || 0 }}</span>
+          <span class="stat-label">Recorded</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">
+            <mat-icon class="check-icon">verified</mat-icon>
+          </span>
+          <span class="stat-label">Verified</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        mat-stroked-button
+        class="rescan-btn"
+        (click)="reset(); openScanner()"
+      >
+        <mat-icon>swap_horiz</mat-icon>
+        <span>Switch Profile</span>
+      </button>
+    </article>
+
+    <section class="events-section">
+      <header class="section-head">
+        <h3>Events Participated</h3>
+        <span class="count-chip">{{ events.length }}</span>
+      </header>
+
+      <div class="events-list" [@listStagger]="events.length">
+        <div
+          class="event-card"
+          *ngFor="let ev of events"
+          [style.--ev-color]="ev.color"
+        >
+          <div class="event-icon">
+            <mat-icon>{{ ev.icon }}</mat-icon>
+          </div>
+          <div class="event-body">
+            <strong>{{ ev.eventName }}</strong>
+            <small>{{ ev.formattedTimestamp }}</small>
+          </div>
+          <mat-icon class="trailing">check_circle</mat-icon>
+        </div>
+
+        <div class="empty-events" *ngIf="events.length === 0">
+          <mat-icon>inbox</mat-icon>
+          <p>No events participated yet</p>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+
+  <app-qr-scanner
+    *ngIf="showScanner"
+    (scanned)="onScanned($event)"
+    (closed)="onScannerClosed()"
+  ></app-qr-scanner>
+</section>

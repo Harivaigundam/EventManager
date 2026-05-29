@@ -1,0 +1,65 @@
+<div class="scanner-overlay" role="dialog" aria-modal="true" aria-label="QR Scanner">
+  <button
+    type="button"
+    class="close-btn"
+    (click)="close()"
+    aria-label="Close scanner"
+    matRipple
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <button
+    *ngIf="torchAvailable"
+    type="button"
+    class="torch-btn"
+    (click)="toggleTorch()"
+    [attr.aria-pressed]="torchEnabled"
+    aria-label="Toggle flashlight"
+    matRipple
+  >
+    <mat-icon>{{ torchEnabled ? 'flash_on' : 'flash_off' }}</mat-icon>
+  </button>
+
+  <ng-container *ngIf="!permissionDenied; else denied">
+    <div class="video-wrap">
+      <zxing-scanner
+        [enable]="scannerEnabled"
+        [autostart]="true"
+        [formats]="allowedFormats"
+        [torch]="torchEnabled"
+        (scanSuccess)="onCodeResult($event)"
+        (camerasFound)="onHasDevices(true)"
+        (camerasNotFound)="onHasDevices(false)"
+        (permissionResponse)="onPermissionResponse($event)"
+        (torchCompatible)="onTorchCompatible($event)"
+      ></zxing-scanner>
+
+      <div class="scan-frame">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <span class="scan-line"></span>
+      </div>
+    </div>
+
+    <p class="hint">Point camera at QR code</p>
+
+    <ng-container *ngIf="!hasDevices">
+      <p class="warn">No camera detected on this device.</p>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #denied>
+    <div class="denied-card">
+      <mat-icon>videocam_off</mat-icon>
+      <h3>Camera Permission Denied</h3>
+      <p>
+        Allow camera access in your browser settings to scan QR codes,
+        then reopen the scanner.
+      </p>
+      <button mat-raised-button color="accent" (click)="close()">Close</button>
+    </div>
+  </ng-template>
+</div>

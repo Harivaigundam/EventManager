@@ -1,0 +1,53 @@
+<div class="events-shell">
+  <mat-toolbar class="top-bar">
+    <button
+      mat-icon-button
+      class="menu-btn"
+      (click)="toggle()"
+      aria-label="Toggle navigation"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="title">Events</span>
+    <span class="spacer"></span>
+    <mat-icon class="brand-mark">event</mat-icon>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="sidenav-container" autosize>
+    <mat-sidenav
+      #sidenav
+      class="side"
+      [mode]="sidenavMode"
+      [opened]="opened"
+      [fixedInViewport]="false"
+    >
+      <div class="side-header">
+        <mat-icon>category</mat-icon>
+        <span>Categories</span>
+      </div>
+
+      <mat-nav-list class="nav-list">
+        <a
+          mat-list-item
+          *ngFor="let item of navItems"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [style.--ev-color]="item.color"
+        >
+          <span class="dot" [style.background]="item.color"></span>
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      </mat-nav-list>
+
+      <div class="side-footer">
+        <mat-icon>info</mat-icon>
+        <small>Tap an event to scan attendees</small>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

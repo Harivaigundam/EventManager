@@ -1,0 +1,101 @@
+<section class="entry-page" [style.--ev-color]="color">
+  <header class="entry-header">
+    <div class="icon-wrap">
+      <mat-icon>{{ icon }}</mat-icon>
+    </div>
+    <div class="head-text">
+      <h2>{{ eventLabel }}</h2>
+      <p>Scan participant QR to record entry</p>
+    </div>
+  </header>
+
+  <div class="card">
+    <ng-container *ngIf="!user && !loadingUser; else loadedOrLoading">
+      <div class="empty-state">
+        <mat-icon class="big-icon">qr_code_scanner</mat-icon>
+        <p>No participant scanned yet.</p>
+        <button
+          type="button"
+          mat-raised-button
+          class="primary-btn"
+          (click)="openScanner()"
+        >
+          <mat-icon>photo_camera</mat-icon>
+          <span>Scan Participant QR</span>
+        </button>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      </div>
+    </ng-container>
+
+    <ng-template #loadedOrLoading>
+      <div class="loading" *ngIf="loadingUser">
+        <mat-progress-spinner
+          mode="indeterminate"
+          diameter="36"
+          strokeWidth="3"
+        ></mat-progress-spinner>
+        <span>Looking up {{ scannedQrId }}...</span>
+      </div>
+
+      <div class="preview" *ngIf="user && !loadingUser">
+        <div class="avatar">{{ initials }}</div>
+        <div class="info">
+          <h3>{{ user.name }}</h3>
+          <mat-chip-set>
+            <mat-chip class="qr-chip">
+              <mat-icon matChipAvatar>qr_code</mat-icon>
+              {{ user.qrId }}
+            </mat-chip>
+          </mat-chip-set>
+          <p class="event-tag">
+            <mat-icon>{{ icon }}</mat-icon>
+            {{ eventLabel }}
+          </p>
+        </div>
+
+        <mat-divider class="div"></mat-divider>
+
+        <div class="actions">
+          <button
+            type="button"
+            mat-stroked-button
+            class="reset-btn"
+            (click)="reset()"
+            [disabled]="confirming"
+          >
+            <mat-icon>refresh</mat-icon>
+            Scan Another
+          </button>
+
+          <button
+            type="button"
+            mat-raised-button
+            class="confirm-btn"
+            (click)="confirmEntry()"
+            [disabled]="confirming"
+          >
+            <ng-container *ngIf="!confirming; else confirmLoading">
+              <mat-icon>check</mat-icon>
+              <span>Confirm Entry</span>
+            </ng-container>
+            <ng-template #confirmLoading>
+              <mat-progress-spinner
+                mode="indeterminate"
+                diameter="20"
+                strokeWidth="3"
+              ></mat-progress-spinner>
+              <span>Saving...</span>
+            </ng-template>
+          </button>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+
+  <app-qr-scanner
+    *ngIf="showScanner"
+    (scanned)="onScanned($event)"
+    (closed)="onScannerClosed()"
+  ></app-qr-scanner>
+</section>

@@ -1,0 +1,149 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$app-primary: mat.define-palette(mat.$indigo-palette, 500);
+$app-accent: mat.define-palette(mat.$teal-palette, A200, A100, A400);
+$app-warn: mat.define-palette(mat.$red-palette);
+
+$app-theme: mat.define-dark-theme((
+  color: (
+    primary: $app-primary,
+    accent: $app-accent,
+    warn: $app-warn
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'DM Sans, sans-serif'
+  ),
+  density: 0
+));
+
+@include mat.all-component-themes($app-theme);
+
+:root {
+  --primary: #0A0F1C;
+  --primary-2: #0D2137;
+  --accent: #00D4AA;
+  --accent-soft: rgba(0, 212, 170, 0.15);
+  --gold: #F5A623;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.1);
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-tertiary: rgba(255, 255, 255, 0.35);
+  --success: #48BB78;
+  --error: #FC8181;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0A0F1C;
+  color: #FFFFFF;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.mat-mdc-snack-bar-container {
+  &.success-snack {
+    --mdc-snackbar-container-color: #48BB78;
+    --mat-mdc-snack-bar-button-color: #ffffff;
+    --mdc-snackbar-supporting-text-color: #ffffff;
+  }
+  &.error-snack {
+    --mdc-snackbar-container-color: #FC8181;
+    --mat-mdc-snack-bar-button-color: #ffffff;
+    --mdc-snackbar-supporting-text-color: #ffffff;
+  }
+  &.info-snack {
+    --mdc-snackbar-container-color: #2D3748;
+    --mat-mdc-snack-bar-button-color: #00D4AA;
+    --mdc-snackbar-supporting-text-color: #ffffff;
+  }
+}
+
+.mat-mdc-form-field.dark-field {
+  width: 100%;
+
+  .mat-mdc-text-field-wrapper {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+
+  .mat-mdc-form-field-focus-overlay {
+    background: transparent;
+  }
+
+  .mat-mdc-input-element {
+    color: #fff !important;
+    caret-color: var(--accent) !important;
+  }
+
+  .mat-mdc-form-field-label,
+  .mdc-floating-label {
+    color: var(--text-secondary) !important;
+  }
+
+  &.mat-focused {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: var(--accent) !important;
+    }
+
+    .mdc-floating-label {
+      color: var(--accent) !important;
+    }
+  }
+}
+
+.full-page {
+  min-height: calc(100vh - 64px - env(safe-area-inset-bottom));
+  padding: 24px 18px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

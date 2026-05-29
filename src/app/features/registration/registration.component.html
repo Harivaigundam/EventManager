@@ -1,0 +1,85 @@
+<section class="registration-page">
+  <div class="gradient-bg"></div>
+
+  <div class="glass-card">
+    <div class="logo-wrap">
+      <mat-icon class="logo-icon">qr_code_scanner</mat-icon>
+    </div>
+
+    <h1>Event Registration</h1>
+    <p class="subtitle">Scan your QR code to register</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="form">
+      <mat-form-field appearance="outline" class="dark-field">
+        <mat-label>QR ID</mat-label>
+        <input
+          matInput
+          formControlName="qrId"
+          placeholder="Scan to fill"
+          autocomplete="off"
+        />
+        <mat-icon matSuffix>qr_code_2</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="dark-field">
+        <mat-label>Your Name</mat-label>
+        <input
+          matInput
+          formControlName="name"
+          placeholder="e.g. Aditi Sharma"
+          autocomplete="name"
+        />
+        <mat-icon matSuffix>person</mat-icon>
+        <mat-error *ngIf="form.get('name')?.hasError('required')">
+          Name is required
+        </mat-error>
+        <mat-error *ngIf="form.get('name')?.hasError('minlength')">
+          Name is too short
+        </mat-error>
+      </mat-form-field>
+
+      <button
+        type="button"
+        class="scan-fab"
+        (click)="openScanner()"
+        aria-label="Scan QR code"
+        matRipple
+      >
+        <span class="pulse-ring"></span>
+        <mat-icon>photo_camera</mat-icon>
+        <span class="fab-label">Scan QR</span>
+      </button>
+
+      <button
+        type="submit"
+        mat-raised-button
+        class="submit-btn"
+        [disabled]="submitting || form.invalid"
+      >
+        <ng-container *ngIf="!submitting; else loading">
+          <mat-icon>check_circle</mat-icon>
+          <span>Register</span>
+        </ng-container>
+        <ng-template #loading>
+          <mat-progress-spinner
+            mode="indeterminate"
+            diameter="22"
+            strokeWidth="3"
+          ></mat-progress-spinner>
+          <span>Registering...</span>
+        </ng-template>
+      </button>
+    </form>
+
+    <p class="footer-hint">
+      Already registered? Head to
+      <a routerLink="/events">Events</a> to mark attendance.
+    </p>
+  </div>
+
+  <app-qr-scanner
+    *ngIf="showScanner"
+    (scanned)="onScanned($event)"
+    (closed)="onScannerClosed()"
+  ></app-qr-scanner>
+</section>
